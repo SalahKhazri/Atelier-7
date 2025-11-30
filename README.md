@@ -104,9 +104,9 @@ Le backend est sécurisé en HTTP Basic (voir `SecurityConfig.java`). Le fronten
 Exemple de requête curl (avec Basic auth) :
 
 ```bash
-curl -u <username>:<password> http://localhost:8080/api/employees
+curl -u <username>:<password> http://localhost:9090/api/employees
 # ou explicitement :
-curl -H "Authorization: Basic $(echo -n 'user:pass' | base64)" http://localhost:8080/api/employees
+curl -H "Authorization: Basic $(echo -n 'user:pass' | base64)" http://localhost:9090/api/employees
 ```
 
 Remarques :
@@ -129,10 +129,10 @@ Usage typique (curl) :
 
 ```bash
 # lister
-curl -u user:pass http://localhost:8080/api/employees
+curl -u user:pass http://localhost:9090/api/employees
 
 # créer
-curl -u user:pass -H "Content-Type: application/json" -d '{"firstName":"John","lastName":"Doe","email":"john@ex.com"}' http://localhost:8080/api/employees
+curl -u user:pass -H "Content-Type: application/json" -d '{"firstName":"John","lastName":"Doe","email":"john@ex.com"}' http://localhost:9090/api/employees
 ```
 
 ---
@@ -165,7 +165,7 @@ Exemples simples :
 	WORKDIR /app
 	COPY . .
 	RUN ./mvnw -DskipTests clean package
-	EXPOSE 8080
+	EXPOSE 9090
 	CMD ["java","-jar","target/gestion-employer-0.0.1-SNAPSHOT.jar"]
 	```
 
@@ -193,7 +193,7 @@ Exemples simples :
 		backend:
 			build: ./GestionEmployer
 			ports:
-				- "8080:8080"
+				- "9090:9090"
 		frontend:
 			build: ./Frontend
 			ports:
